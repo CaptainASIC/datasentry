@@ -76,7 +76,7 @@ Placeholders are stable per secret value (`sha1[:4]`), so the same key always re
 
 ## Rule set
 
-58 curated rules in [rules/rules.json](rules/rules.json), ported and hardened from [Captain ASIC's original enterprise privacy ruleset](docs/WARP.md) — hand-written regex patterns this repo previously published for use with Warp ADE's custom secret-redaction settings. Each rule has an id, name, category, severity, and optional `noisy` flag.
+59 curated rules in [rules/rules.json](rules/rules.json), ported and hardened from [Captain ASIC's original enterprise privacy ruleset](docs/WARP.md) — hand-written regex patterns this repo previously published for use with Warp ADE's custom secret-redaction settings. Each rule has an id, name, category, severity, and optional `noisy` flag.
 
 Several patterns from the original ruleset were **deliberately excluded** because they would destroy usability:
 
@@ -101,8 +101,10 @@ Several patterns from the original ruleset were **deliberately excluded** becaus
 ## Development
 
 ```
-python3 tests/test_datasentry.py    # 27 tests, subprocess-level, no deps
+python3 tests/test_datasentry.py    # 28 tests, subprocess-level, no deps
 ```
+
+Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). A signed [CLA](CLA.md) is required before any PR is merged.
 
 ## Roadmap (phase 2)
 
@@ -111,6 +113,13 @@ python3 tests/test_datasentry.py    # 27 tests, subprocess-level, no deps
 - Entropy-based detection to complement regex
 - Compiled (Rust) scanner if hook latency becomes measurable
 - Managed-settings deployment guide for org-wide enforcement
+
+These roadmap items are being developed as **DataSentry Enterprise** — a commercial,
+separately-licensed tier (transport-level redacting proxy, org-wide DLP policy,
+compliance-grade audit evidence) built on the same fail-closed posture as this plugin.
+The free tier stays fully functional and GPL — the paid tier sells provable guarantees,
+not withheld basics. Interested organizations: [open an issue](https://github.com/CaptainASIC/datasentry/issues)
+or watch this repo for the announcement. On the road to 1.0.
 
 ## Credits & License
 
