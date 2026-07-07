@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "DataSentry curated rule set — secrets only; the scope boundary and rationale live in docs/rule-scope.md. Authored by Captain ASIC; ported and hardened from his original enterprise privacy ruleset written for Warp ADE (docs/WARP.md). Severity drives activation level: essential=critical, standard=+high, paranoid=+medium/low+noisy.",
   "rules": [
     {
