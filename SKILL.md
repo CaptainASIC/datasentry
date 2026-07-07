@@ -30,7 +30,7 @@ Arguments given: "$ARGUMENTS"
   total secrets caught, redactions vs blocks, session count, time window, and
   the top rules tripped (rule IDs and counts only — never values).
 - **`level <name>`** or **`off`** — Set `level` directly (one of: off,
-  essential, standard, strict, paranoid), preserving other config keys. Write
+  essential, standard, paranoid), preserving other config keys. Write
   the file and confirm.
 - **No arguments** — Run the interactive wizard below.
 
@@ -41,13 +41,11 @@ Arguments given: "$ARGUMENTS"
 
    **Protection level** (single choice):
    - `essential` — Critical only: cloud/API keys, tokens, private keys, credentialed DB URIs. Lowest false-positive rate.
-   - `standard` (Recommended) — + passwords, auth headers, SSNs, payment cards, CI/CD and container secrets.
-   - `strict` — + PII assignments (email/phone/DOB), healthcare and financial IDs, session IDs.
-   - `paranoid` — Everything, including noisy patterns (all IPs, all emails, MAC addresses, crypto addresses). Expect false positives that may hinder normal work.
+   - `standard` (Recommended) — + passwords, auth headers, CI/CD and container secrets, DB passwords.
+   - `paranoid` — Everything: + session IDs and noisy crypto-address patterns. Occasional false positives on hex strings.
 
    **Disable any categories?** (multiSelect; offer the categories present in
-   rules.json: cloud, devops, saas, ai, credentials, database, auth, pii,
-   financial, healthcare, government, enterprise, network, web3)
+   rules.json: cloud, devops, saas, ai, credentials, database, auth, web3)
 
    **Fail mode** (single choice):
    - `closed` (Recommended) — engine error suppresses the data. Safer.

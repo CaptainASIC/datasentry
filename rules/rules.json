@@ -1,6 +1,6 @@
 {
   "version": "0.4.0",
-  "description": "DataSentry curated rule set. Authored by Captain ASIC; ported and hardened from his original enterprise privacy ruleset written for Warp ADE (docs/WARP.md). Severity drives activation level: essential=critical, standard=+high, strict=+medium/low, paranoid=+noisy.",
+  "description": "DataSentry curated rule set — secrets only; the scope boundary and rationale live in docs/rule-scope.md. Authored by Captain ASIC; ported and hardened from his original enterprise privacy ruleset written for Warp ADE (docs/WARP.md). Severity drives activation level: essential=critical, standard=+high, paranoid=+medium/low+noisy.",
   "rules": [
     {
       "id": "pem-private-key",
@@ -220,27 +220,6 @@
       "pattern": "(?i)\\bauthorization\\b[\"'\\s]*[:=]\\s*[\"']?(?:bearer|basic|token)\\s+[A-Za-z0-9+/=_.~-]{16,}"
     },
     {
-      "id": "ssn",
-      "name": "US Social Security Number",
-      "category": "pii",
-      "severity": "high",
-      "pattern": "\\b(?!000|666|9\\d{2})\\d{3}-(?!00)\\d{2}-(?!0000)\\d{4}\\b"
-    },
-    {
-      "id": "credit-card",
-      "name": "Payment card number",
-      "category": "financial",
-      "severity": "high",
-      "pattern": "\\b(?:4\\d{3}|5[1-5]\\d{2}|3[47]\\d{2}|6(?:011|5\\d{2}))(?:[ -]?\\d{4}){2}[ -]?\\d{1,4}\\b"
-    },
-    {
-      "id": "canadian-sin",
-      "name": "Canadian Social Insurance Number",
-      "category": "pii",
-      "severity": "high",
-      "pattern": "(?i)\\b(?:sin|social[_-]?insurance(?:[_-]?number)?)\\b[\"'\\s]*[:=]\\s*[\"']?\\d{3}[- ]?\\d{3}[- ]?\\d{3}\\b"
-    },
-    {
       "id": "ci-cd-token",
       "name": "CI/CD platform token assignment",
       "category": "devops",
@@ -283,127 +262,11 @@
       "pattern": "(?i)\\b(?:connection[_-]?string|database[_-]?url|db[_-]?url)\\b[\"'\\s]*[:=]\\s*[\"']?[A-Za-z0-9+/:@._-]{20,}"
     },
     {
-      "id": "iban",
-      "name": "IBAN",
-      "category": "financial",
-      "severity": "medium",
-      "pattern": "\\b[A-Z]{2}\\d{2}(?: ?[A-Z0-9]{4}){3,7}\\b"
-    },
-    {
-      "id": "email-assignment",
-      "name": "Email address assignment",
-      "category": "pii",
-      "severity": "medium",
-      "pattern": "(?i)\\b(?:email|e-mail)\\b[\"'\\s]*[:=]\\s*[\"']?[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
-    },
-    {
-      "id": "phone-assignment",
-      "name": "Phone number assignment",
-      "category": "pii",
-      "severity": "medium",
-      "pattern": "(?i)\\b(?:phone|mobile|cell|tel)\\b[\"'\\s]*[:=]\\s*[\"']?\\+?[0-9][0-9 ().-]{7,18}[0-9]"
-    },
-    {
-      "id": "dob-assignment",
-      "name": "Date of birth assignment",
-      "category": "pii",
-      "severity": "medium",
-      "pattern": "(?i)\\b(?:dob|date[_-]?of[_-]?birth|birth[_-]?date)\\b[\"'\\s]*[:=]\\s*[\"']?\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}"
-    },
-    {
-      "id": "medical-record-number",
-      "name": "Medical record / patient ID assignment",
-      "category": "healthcare",
-      "severity": "medium",
-      "pattern": "(?i)\\b(?:mrn|medical[_-]?record[_-]?number|patient[_-]?id)\\b[\"'\\s]*[:=]\\s*[\"']?[A-Za-z0-9-]{6,20}"
-    },
-    {
-      "id": "insurance-member-id",
-      "name": "Insurance/member ID assignment",
-      "category": "healthcare",
-      "severity": "medium",
-      "pattern": "(?i)\\b(?:insurance[_-]?number|policy[_-]?number|member[_-]?id|health[_-]?card|ohip|ramq)\\b[\"'\\s]*[:=]\\s*[\"']?[A-Za-z0-9-]{6,20}"
-    },
-    {
-      "id": "passport-or-license",
-      "name": "Passport / driver's license assignment",
-      "category": "pii",
-      "severity": "medium",
-      "pattern": "(?i)\\b(?:passport[_-]?(?:number|id)|driver[_-]?licen[cs]e|dl[_-]?number)\\b[\"'\\s]*[:=]\\s*[\"']?[A-Za-z0-9-]{5,20}"
-    },
-    {
-      "id": "bank-account-routing",
-      "name": "Bank account / routing number assignment",
-      "category": "financial",
-      "severity": "medium",
-      "pattern": "(?i)\\b(?:routing[_-]?number|aba[_-]?number|account[_-]?number|bank[_-]?account)\\b[\"'\\s]*[:=]\\s*[\"']?\\d{6,17}\\b"
-    },
-    {
-      "id": "swift-bic",
-      "name": "SWIFT/BIC code assignment",
-      "category": "financial",
-      "severity": "medium",
-      "pattern": "(?i)\\b(?:swift[_-]?code|bic(?:[_-]?code)?)\\b[\"'\\s]*[:=]\\s*[\"']?[A-Z]{6}[A-Z0-9]{2}(?:[A-Z0-9]{3})?\\b"
-    },
-    {
-      "id": "tax-id",
-      "name": "Tax ID / EIN assignment",
-      "category": "financial",
-      "severity": "medium",
-      "pattern": "(?i)\\b(?:tax[_-]?id|ein)\\b[\"'\\s]*[:=]\\s*[\"']?\\d{2}-?\\d{7}\\b"
-    },
-    {
-      "id": "security-clearance",
-      "name": "Security clearance level assignment",
-      "category": "government",
-      "severity": "medium",
-      "pattern": "(?i)\\b(?:security[_-]?clearance|clearance[_-]?level)\\b[\"'\\s]*[:=]\\s*[\"']?(?:top[_-]?secret|secret|confidential|ts[_-]?sci)"
-    },
-    {
       "id": "session-id",
       "name": "Session ID assignment",
       "category": "auth",
       "severity": "low",
       "pattern": "(?i)\\b(?:session[_-]?id|jsessionid)\\b[\"'\\s]*[:=]\\s*[\"']?[A-Za-z0-9+/=_-]{16,}"
-    },
-    {
-      "id": "license-key",
-      "name": "License/product key assignment",
-      "category": "enterprise",
-      "severity": "low",
-      "pattern": "(?i)\\b(?:license[_-]?key|product[_-]?key|activation[_-]?key)\\b[\"'\\s]*[:=]\\s*[\"']?[A-Za-z0-9-]{16,}"
-    },
-    {
-      "id": "private-ipv4",
-      "name": "Private IPv4 address",
-      "category": "network",
-      "severity": "low",
-      "noisy": true,
-      "pattern": "\\b(?:10\\.|172\\.(?:1[6-9]|2\\d|3[01])\\.|192\\.168\\.)\\d{1,3}\\.\\d{1,3}\\b"
-    },
-    {
-      "id": "ipv4-any",
-      "name": "Any IPv4 address",
-      "category": "network",
-      "severity": "low",
-      "noisy": true,
-      "pattern": "\\b(?:(?:25[0-5]|2[0-4]\\d|[01]?\\d\\d?)\\.){3}(?:25[0-5]|2[0-4]\\d|[01]?\\d\\d?)\\b"
-    },
-    {
-      "id": "mac-address",
-      "name": "MAC address",
-      "category": "network",
-      "severity": "low",
-      "noisy": true,
-      "pattern": "\\b[0-9A-Fa-f]{2}(?:[:-][0-9A-Fa-f]{2}){5}\\b"
-    },
-    {
-      "id": "email-any",
-      "name": "Any email address",
-      "category": "pii",
-      "severity": "low",
-      "noisy": true,
-      "pattern": "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b"
     },
     {
       "id": "eth-address",
