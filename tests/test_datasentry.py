@@ -103,12 +103,13 @@ class RedactionTests(unittest.TestCase):
         sha = "5dee91a0c4b7e2f8a1d3c6b9e0f2a4d6c8b0e1f3"
         self.assertIsNone(run_hook(post_tool_use(f"commit {sha} (HEAD -> main)")))
 
-    def test_ip_not_redacted_at_standard(self):
-        self.assertIsNone(run_hook(post_tool_use("listening on 192.168.1.10:8080")))
-
-    def test_ip_redacted_at_paranoid(self):
-        result = run_hook(post_tool_use("listening on 192.168.1.10:8080"), level="paranoid")
-        self.assert_redacted(result, "192.168.1.10")
+    def test_ip_not_redacted_at_any_level(self):
+        # Scope guard: network rules moved to the enterprise tier in 0.5.0.
+        ip = "10.0." + "0.1"
+        self.assertIsNone(run_hook(post_tool_use(f"listening on {ip}:8080")))
+        self.assertIsNone(
+            run_hook(post_tool_use(f"listening on {ip}:8080"), level="paranoid")
+        )
 
     def test_jwt_redacted(self):
         jwt = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dBjftJeZ4CVPmB92K27uhbUJU1p1r_wW1gFWFOEjXk"
@@ -126,11 +127,6 @@ class RedactionTests(unittest.TestCase):
         pem = "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEA7bq\n-----END RSA PRIVATE KEY-----"
         result = run_hook(post_tool_use(f"cat id_rsa:\n{pem}\n"))
         self.assert_redacted(result, "MIIEowIBAAKCAQEA7bq", "pem-private-key")
-
-    def test_ssn_valid_redacted_invalid_kept(self):
-        result = run_hook(post_tool_use("ssn: 123-45-6789"))
-        self.assert_redacted(result, "123-45-6789", "ssn")
-        self.assertIsNone(run_hook(post_tool_use("serial 000-12-3456")))
 
     def test_dotenv_multiple_secrets(self):
         env_file = (
@@ -179,11 +175,49 @@ class RedactionTests(unittest.TestCase):
         self.assert_redacted(result, "ACME-SEC-12345", "acme-id")
 
     def test_category_override_disables(self):
+        secret = "AKIA" + "Q7RR8SS9TT0UU1VV"
         result = run_hook(
-            post_tool_use("ssn: 123-45-6789"),
-            extra_config={"categories": {"pii": False}},
+            post_tool_use(f"key {secret}"),
+            extra_config={"categories": {"cloud": False}},
         )
         self.assertIsNone(result)
+
+    def test_regulated_data_not_redacted_at_paranoid(self):
+        # Scope guard: shapes the 0.4.0 ruleset matched (verified against the old
+        # ssn and credit-card patterns) must pass through at every level after
+        # the 0.5.0 scope split.
+        ssn = "123-45-" + "6789"
+        card = "4111" + "111111111111"
+        text = f"customer ssn {ssn}, card {card}"
+        self.assertIsNone(run_hook(post_tool_use(text)))
+        self.assertIsNone(run_hook(post_tool_use(text), level="paranoid"))
+
+    def test_ruleset_scope_is_secrets_only(self):
+        # Guard against regulated-data categories re-entering the free tier.
+        rules_path = Path(__file__).resolve().parent.parent / "rules" / "rules.json"
+        with open(rules_path, encoding="utf-8") as fh:
+            rules = json.load(fh)["rules"]
+        self.assertEqual(len(rules), 40)
+        allowed = {"credentials", "cloud", "devops", "saas", "ai", "database", "auth", "web3"}
+        self.assertEqual({r["category"] for r in rules} - allowed, set())
+
+    def test_legacy_strict_level_degrades_to_standard(self):
+        # "strict" was removed in 0.5.0; load_config coerces unknown levels to
+        # standard — a legacy config must keep redacting, not crash or go dark.
+        secret = "AKIA" + "Q7RR8SS9TT0UU1VV"
+        result = run_hook(post_tool_use(f"key {secret}"), level="strict")
+        self.assert_redacted(result, secret, "aws-access-key-id")
+
+    def test_medium_custom_rule_active_at_paranoid(self):
+        # CRITICAL invariant (docs/rule-scope.md): paranoid keeps medium/low even
+        # though zero bundled medium rules survive — a user's medium-severity
+        # custom rule must activate at paranoid and stay dormant at standard.
+        rule = {"id": "acme-internal-token", "pattern": r"ACME-\d{8}", "severity": "medium"}
+        token = "ACME-" + "20260707"
+        payload = post_tool_use(f"token {token}")
+        self.assertIsNone(run_hook(payload, extra_config={"custom_rules": [rule]}))
+        result = run_hook(payload, level="paranoid", extra_config={"custom_rules": [rule]})
+        self.assert_redacted(result, token, "acme-internal-token")
 
     def test_placeholder_stable_per_value(self):
         secret = "AKIAQQQQQQQQQQQQQQQQ"

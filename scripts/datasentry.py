@@ -22,11 +22,13 @@ RULES_PATH = PLUGIN_ROOT / "rules" / "rules.json"
 
 # Severity tiers activated per protection level. "paranoid" additionally
 # enables rules flagged "noisy" (high false-positive patterns).
+# Reason: "strict" was removed in the 0.5.0 scope split (docs/rule-scope.md);
+# legacy configs fall back to "standard" via load_config(). "paranoid" keeps
+# medium/low so user custom_rules at those severities still activate.
 LEVEL_SEVERITIES = {
     "off": set(),
     "essential": {"critical"},
     "standard": {"critical", "high"},
-    "strict": {"critical", "high", "medium", "low"},
     "paranoid": {"critical", "high", "medium", "low"},
 }
 
