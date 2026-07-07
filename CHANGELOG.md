@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-07-07
+
+### Added
+
+- `CONTRIBUTING.md` — contribution guide: stdlib-only ground rules, how to
+  contribute a rule (test fixtures must not match the built-in allowlist), and
+  the CLA requirement.
+- `CLA.md` — contributor license agreement; signing is handled by cla-assistant
+  on a contributor's first pull request.
+- `SECURITY.md` — private vulnerability reporting policy (GitHub security
+  advisories; no public issues for security problems).
+- `docs/listings.md` — marketplace listing assets and the owner submission
+  checklist.
+- README: DataSentry Enterprise teaser under the roadmap and a contributing
+  pointer under Development.
+
+### Changed
+
+- README counts corrected: 59 rules (the `snyk-token` rule added in 0.3.0 was
+  never reflected) and 28 tests.
+- Version badge resynced to the release version — it had been stuck at 0.2.0
+  while the manifests moved to 0.3.0.
+- `rules/rules.json` ruleset `version` now tracks the plugin release version
+  (was stuck at 0.1.0 since inception).
+
 ## [0.3.0] - 2026-06-20
 
 ### Added
