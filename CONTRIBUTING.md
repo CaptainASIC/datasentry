@@ -33,13 +33,19 @@ every new rule needs at least one positive and one negative case.
 
 ## Contributing a rule
 
+**Scope:** the free tier redacts *secrets* — tokens, keys, credentials with published,
+stable formats. Rules for regulated data (PII, financial, healthcare, government
+identifiers, network topology) are out of scope and will be declined — that problem
+class needs validation and audit infrastructure regex alone can't provide; see
+[docs/rule-scope.md](docs/rule-scope.md).
+
 Rules live in `rules/rules.json`. Each rule is:
 
 ```json
 {
   "id": "kebab-case-id",
   "name": "Human-readable name",
-  "category": "cloud|devops|saas|ai|credentials|database|auth|pii|financial|healthcare|government|enterprise|network|web3",
+  "category": "cloud|devops|saas|ai|credentials|database|auth|web3",
   "severity": "critical|high|medium|low",
   "pattern": "regex, Python re syntax",
   "noisy": false
@@ -58,7 +64,7 @@ Rules live in `rules/rules.json`. Each rule is:
   examples only — never in test fixtures. Never commit a real credential, even a
   revoked one.
 - `severity` decides which protection levels activate the rule (`essential` = critical
-  only; `standard` adds high; `strict` adds medium/low).
+  only; `standard` adds high; `paranoid` adds medium/low and noisy-flagged rules).
 
 ## Commit style
 
