@@ -33,7 +33,7 @@ single counted location.
 
 - **Name:** DataSentry
 - **Category:** security
-- **Keywords:** security, secrets, redaction, privacy, hooks, compliance
+- **Keywords:** security, secrets, redaction, privacy, hooks
 - **Install:** `/plugin marketplace add CaptainASIC/datasentry` then
   `/plugin install datasentry@datasentry`
 - **License:** GPL-3.0
