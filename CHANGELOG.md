@@ -5,6 +5,42 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-07-08
+
+### Removed
+
+- **BREAKING: 19 regulated-data rules removed** — the entire `pii`, `financial`,
+  `healthcare`, `government`, `enterprise`, and `network` categories (SSNs, payment
+  cards, IBAN, medical record numbers, IP/MAC addresses, and more). The free tier is
+  now **secrets-only**: 40 rules across 8 categories. Regex-only regulated-data
+  detection creates false compliance confidence; those rules move to DataSentry
+  Enterprise, where checksum validation and a signed audit trail back them. Full
+  rationale, the complete removed-rule table, and how to re-add any old pattern via
+  `custom_rules`: [docs/rule-scope.md](docs/rule-scope.md).
+- **BREAKING: `strict` protection level removed** — with zero medium-severity bundled
+  rules remaining it differed from `standard` by a single rule. The ladder is now
+  `off` / `essential` / `standard` / `paranoid`. Legacy `"level": "strict"` configs
+  fall back to `standard` automatically (delta: the low-severity `session-id` rule —
+  set `paranoid` to regain it).
+- `compliance` keyword dropped from the plugin manifest and listing assets — the free
+  tier no longer claims compliance-adjacent coverage.
+
+### Added
+
+- `docs/rule-scope.md` — canonical statement of the secrets-only scope boundary:
+  the one-sentence boundary, the three reasons behind the split, the removed-rule
+  table, and the migration notes.
+- Scope guards in the test suite: regulated-data shapes must pass through untouched
+  at every level, `rules.json` is locked to the 8 secret categories, legacy `strict`
+  configs must keep redacting, and `paranoid` must keep activating medium-severity
+  custom rules. 30 tests total.
+
+### Changed
+
+- README protection-levels table, `/datasentry` wizard, and CONTRIBUTING.md reworked
+  for the 4-level ladder and 8-category scope; contributions of regulated-data rules
+  are now declined up front with a pointer to the rationale.
+
 ## [0.4.0] - 2026-07-07
 
 ### Added
